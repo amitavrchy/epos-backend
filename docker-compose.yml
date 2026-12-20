@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: epos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: epos
+      POSTGRES_PASSWORD: epos
+      POSTGRES_DB: epos
+    ports:
+      - "5432:5432"
+    volumes:
+      - epos-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U epos -d epos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  epos-postgres-data:
